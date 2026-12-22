@@ -1,0 +1,6 @@
+{
+  "name": "QuizMaster",
+  "description": "An online quiz platform where students test knowledge across HTML, CSS, JavaScript, Python, Java, and General Knowledge with timed exams, instant explanations, analytics, and local leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

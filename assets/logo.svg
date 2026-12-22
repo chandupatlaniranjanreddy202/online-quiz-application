@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="QuizMaster logo">
+  <defs>
+    <linearGradient id="qmGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1D3A"/>
+      <stop offset="55%" stop-color="#2D3282"/>
+      <stop offset="100%" stop-color="#5B3DF5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#qmGrad)"/>
+  <circle cx="19" cy="19" r="9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M25.5 25.5L30.5 30.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M15.2 19.3L17.9 22L23.2 16.5" stroke="#C4B5FD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

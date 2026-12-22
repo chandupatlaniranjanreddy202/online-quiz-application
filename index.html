@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizMaster — Online Quiz Application</title>
+    <meta
+      name="description"
+      content="An online quiz platform where students test knowledge across HTML, CSS, JavaScript, Python, Java, and General Knowledge with timed exams, instant explanations, analytics, and local leaderboards."
+    />
+    <meta property="og:title" content="QuizMaster — Online Quiz Application" />
+    <meta
+      property="og:description"
+      content="An online quiz platform where students test knowledge across HTML, CSS, JavaScript, Python, Java, and General Knowledge with timed exams, instant explanations, analytics, and local leaderboards."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- Top Navigation Bar (3-zone contract: Brand / 5 Nav Links / 1 Primary Action) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand-link" data-navigate="home">
+          <img src="assets/logo.svg" alt="" width="32" height="32" />
+          <span>QuizMaster</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link" data-nav-link="home" data-navigate="home">Home</a>
+          <a href="#categories" class="nav-link" data-nav-link="categories" data-navigate="categories">Categories</a>
+          <a href="#dashboard" class="nav-link" data-nav-link="dashboard" data-navigate="dashboard">Dashboard</a>
+          <a href="#leaderboard" class="nav-link" data-nav-link="leaderboard" data-navigate="leaderboard">Leaderboard</a>
+          <a href="#history" class="nav-link" data-nav-link="history" data-navigate="history">History</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="headerProfileBtn"
+            class="btn btn-primary btn-sm profile-trigger"
+            data-navigate="register"
+          >
+            Register
+          </button>
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <button type="button" class="mobile-nav-link" data-nav-link="home" data-navigate="home">Home</button>
+        <button type="button" class="mobile-nav-link" data-nav-link="categories" data-navigate="categories">Categories</button>
+        <button type="button" class="mobile-nav-link" data-nav-link="dashboard" data-navigate="dashboard">Dashboard</button>
+        <button type="button" class="mobile-nav-link" data-nav-link="leaderboard" data-navigate="leaderboard">Leaderboard</button>
+        <button type="button" class="mobile-nav-link" data-nav-link="history" data-navigate="history">History</button>
+        <button type="button" id="mobileProfileBtn" class="btn btn-primary btn-block" data-navigate="register">
+          Register Student
+        </button>
+      </nav>
+    </header>
+
+    <main id="mainContent" class="main-content">
+      <div class="container">
+        <!-- ================= A. HOME / WELCOME VIEW ================= -->
+        <section id="view-home" class="view-section is-active" aria-labelledby="heroHeading">
+          <div class="hero-banner">
+            <div class="hero-copy">
+              <p class="hero-kicker">Structured Timed Assessments · Local Browser Storage</p>
+              <h1 id="heroHeading" class="hero-title">Test Your Knowledge, Challenge Yourself!</h1>
+              <p class="hero-lead">
+                Sharpen your skills across core programming languages and general knowledge with timed multiple-choice exams, instant scoring, detailed explanations, and personal progress tracking.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-light btn-lg" data-navigate="categories">Start Quiz</button>
+                <button type="button" class="btn btn-outline-light btn-lg" data-navigate="dashboard">View Dashboard</button>
+              </div>
+              <p id="homeStudentNote" class="hero-note">
+                Register your name once to track quiz history, analytics, and top scores in this browser.
+              </p>
+            </div>
+
+            <div class="hero-visual" aria-label="Platform statistics">
+              <div class="hero-stats-card">
+                <p class="hero-stats-title">Assessment Overview</p>
+                <div class="hero-stats-list">
+                  <div class="hero-stat-row">
+                    <span class="hero-stat-label">Total Questions</span>
+                    <span id="homeStatQuestions" class="hero-stat-num tabular">72</span>
+                  </div>
+                  <div class="hero-stat-row">
+                    <span class="hero-stat-label">Quiz Categories</span>
+                    <span id="homeStatCategories" class="hero-stat-num tabular">6</span>
+                  </div>
+                  <div class="hero-stat-row">
+                    <span class="hero-stat-label">Completed Quizzes</span>
+                    <span id="homeStatCompleted" class="hero-stat-num tabular">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="home-section" aria-labelledby="homeCategoriesHeading">
+            <div class="section-heading-row">
+              <div>
+                <h2 id="homeCategoriesHeading" class="section-title">Explore Quiz Categories</h2>
+                <p class="section-subtitle">Each category contains 12 balanced Easy, Medium, and Hard questions.</p>
+              </div>
+              <button type="button" class="link-btn" data-navigate="categories">See all categories →</button>
+            </div>
+            <div id="homeCategoriesGrid" class="categories-grid"></div>
+          </section>
+
+          <section class="home-section" aria-labelledby="homeFeaturesHeading">
+            <div class="section-heading-row">
+              <div>
+                <h2 id="homeFeaturesHeading" class="section-title">Built for Focused Learning</h2>
+                <p class="section-subtitle">Everything you need for realistic practice and measurable improvement.</p>
+              </div>
+            </div>
+            <div class="features-grid">
+              <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </div>
+                <h3>Timed Exam Simulation</h3>
+                <p>Practice under a live countdown timer with automatic submission when time expires and pre-submission answer review.</p>
+              </article>
+
+              <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </div>
+                <h3>Detailed Explanations</h3>
+                <p>Review every question right after submission with clear comparisons between your choice, the correct answer, and why it works.</p>
+              </article>
+
+              <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18" />
+                    <path d="M7 14l4-4 4 3 5-6" />
+                  </svg>
+                </div>
+                <h3>Private Progress Analytics</h3>
+                <p>Track average accuracy, highest score, category breakdowns, and top-10 leaderboard rankings saved safely in your browser.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================= B. STUDENT REGISTRATION VIEW ================= -->
+        <section id="view-register" class="view-section" hidden aria-labelledby="registerHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="registerHeading" class="page-title">Student Registration</h1>
+              <p class="page-subtitle">Enter your name and email address to save your quiz results, dashboard analytics, and leaderboard entries locally.</p>
+            </div>
+          </div>
+
+          <div class="register-layout">
+            <div class="card register-card">
+              <div id="registrationPendingNote" class="pending-note" hidden></div>
+              <form id="registrationForm" novalidate>
+                <div class="form-group">
+                  <label for="studentNameInput" class="form-label">Full Name</label>
+                  <input
+                    id="studentNameInput"
+                    name="fullName"
+                    type="text"
+                    class="form-input"
+                    placeholder="e.g., Priya Sharma"
+                    autocomplete="name"
+                    required
+                  />
+                  <p id="nameError" class="field-error" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="studentEmailInput" class="form-label">Email Address</label>
+                  <input
+                    id="studentEmailInput"
+                    name="email"
+                    type="email"
+                    class="form-input"
+                    placeholder="e.g., priya@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <p id="emailError" class="field-error" hidden></p>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg">Continue</button>
+                  <button type="button" id="clearProfileBtn" class="btn btn-danger-outline" hidden>Remove Profile</button>
+                </div>
+              </form>
+            </div>
+
+            <aside class="card register-side">
+              <h3>Before you begin</h3>
+              <ul class="check-list">
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-7.5"/></svg>
+                  <span>No password, account creation, or external server is required.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-7.5"/></svg>
+                  <span>Your profile and quiz history stay inside this browser via LocalStorage.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-7.5"/></svg>
+                  <span>Refreshing the page keeps your saved student profile and completed attempts intact.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-7.5"/></svg>
+                  <span>Score 50% or higher to pass each timed category assessment.</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================= C. QUIZ CATEGORIES VIEW ================= -->
+        <section id="view-categories" class="view-section" hidden aria-labelledby="categoriesHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="categoriesHeading" class="page-title">Quiz Categories</h1>
+              <p class="page-subtitle">Choose a subject to start a randomized timed quiz. You can review all selected answers before submitting.</p>
+            </div>
+          </div>
+          <div id="categoriesGrid" class="categories-grid"></div>
+        </section>
+
+        <!-- ================= D. ACTIVE QUIZ VIEW ================= -->
+        <section id="view-quiz" class="view-section" hidden aria-label="Active quiz session">
+          <div id="quizContent"></div>
+        </section>
+
+        <!-- ================= F. RESULTS VIEW ================= -->
+        <section id="view-results" class="view-section" hidden aria-labelledby="resultsPageHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="resultsPageHeading" class="page-title">Quiz Results</h1>
+              <p class="page-subtitle">Review your performance breakdown and explore explanations for every question.</p>
+            </div>
+          </div>
+          <div id="resultsContent"></div>
+        </section>
+
+        <!-- ================= G. ANSWER REVIEW VIEW ================= -->
+        <section id="view-review" class="view-section" hidden aria-labelledby="reviewPageHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="reviewPageHeading" class="page-title">Answer Review</h1>
+              <p class="page-subtitle">Compare your selected answers against the correct solutions with step-by-step explanations.</p>
+            </div>
+          </div>
+          <div id="reviewContent"></div>
+        </section>
+
+        <!-- ================= H. STUDENT DASHBOARD VIEW ================= -->
+        <section id="view-dashboard" class="view-section" hidden aria-labelledby="dashboardHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="dashboardHeading" class="page-title">Student Dashboard</h1>
+              <p class="page-subtitle">Your cumulative quiz performance, recent attempts, and category-wise accuracy.</p>
+            </div>
+          </div>
+          <div id="dashboardContent"></div>
+        </section>
+
+        <!-- ================= I. LEADERBOARD VIEW ================= -->
+        <section id="view-leaderboard" class="view-section" hidden aria-labelledby="leaderboardHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="leaderboardHeading" class="page-title">Top 10 Leaderboard</h1>
+              <p class="page-subtitle">Highest scoring quiz completions ranked by percentage, score, and completion time.</p>
+            </div>
+          </div>
+          <div id="leaderboardContent"></div>
+        </section>
+
+        <!-- ================= J. QUIZ HISTORY VIEW ================= -->
+        <section id="view-history" class="view-section" hidden aria-labelledby="historyHeading">
+          <div class="page-header">
+            <div>
+              <h1 id="historyHeading" class="page-title">Quiz History</h1>
+              <p class="page-subtitle">Browse every completed quiz saved in this browser and revisit full answer explanations anytime.</p>
+            </div>
+          </div>
+          <div id="historyContent"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.svg" alt="" width="28" height="28" />
+            <span>QuizMaster</span>
+          </div>
+          <p class="footer-copy">
+            An interactive online assessment platform for students and self-learners. Built with HTML5, CSS3, and Vanilla JavaScript using local browser storage for privacy and instant offline reliability.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-navigate="home">Home</button></li>
+            <li><button type="button" data-navigate="categories">Quiz Categories</button></li>
+            <li><button type="button" data-navigate="dashboard">Student Dashboard</button></li>
+            <li><button type="button" data-navigate="leaderboard">Leaderboard</button></li>
+            <li><button type="button" data-navigate="history">Quiz History</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact & About</h4>
+          <ul class="footer-links">
+            <li>Academic Support: support@quizmaster.edu</li>
+            <li>Data Storage: Browser LocalStorage</li>
+            <li>No external API keys required</li>
+            <li>6 Categories · 72 Verified Questions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> QuizMaster. All rights reserved.</span>
+        <span>All progress is stored locally in your current browser.</span>
+      </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage" hidden>
+      <div class="modal-dialog">
+        <h2 id="modalTitle" class="modal-title">Confirm</h2>
+        <p id="modalMessage" class="modal-message"></p>
+        <div class="modal-actions">
+          <button type="button" id="modalCancelBtn" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="modalConfirmBtn" class="btn btn-primary">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Status Toast -->
+    <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Modular Vanilla JavaScript Files (no frameworks or bundlers required) -->
+    <script src="js/questions.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
